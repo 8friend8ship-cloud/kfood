@@ -1,3 +1,4 @@
+import {current,listen,choose} from './taedi-ui.mjs';
 import React, { useState, useEffect, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { PostDetail } from './components/PostDetail';
@@ -15,6 +16,7 @@ import { User } from 'firebase/auth';
 
 export default function App() {
   const [region, setRegion] = useState<Region>(Region.GLOBAL);
+  const headingLang = React.useSyncExternalStore(listen, current, current);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [isCreatorHubOpen, setIsCreatorHubOpen] = useState(false);
   const [selectedTheme, setSelectedTheme] = useState('all');
@@ -186,7 +188,7 @@ export default function App() {
     <div className="min-h-screen bg-gray-50 flex flex-col">
       <Navbar
         region={region}
-        setRegion={setRegion}
+        setRegion={r => { setRegion(r); choose(r === Region.KR ? 'ko' : 'en'); }}
         onUploadClick={() => setIsUploadOpen(true)}
         onCreatorHubClick={() => setIsCreatorHubOpen(true)}
         searchTerm={searchTerm}
@@ -199,10 +201,10 @@ export default function App() {
       <main className="flex-1 max-w-xl w-full mx-auto px-4 py-6 pb-40">
         <div className="mb-6 text-center space-y-1">
           <h1 className="text-2xl font-bold text-gray-900">
-            {region === Region.GLOBAL ? 'Discover Authentic K-Kitchen' : '진짜 한국의 맛과 도구'}
+            {headingLang === 'en' ? 'Discover Authentic K-Kitchen' : '진짜 한국의 맛과 도구'}
           </h1>
           <p className="text-xs text-gray-500">
-            {region === Region.GLOBAL ? 'Shop the tools you saw in your favorite K-Drama.' : '전 세계에 한국의 식문화를 소개합니다.'}
+            {headingLang === 'en' ? 'Shop the tools you saw in your favorite K-Drama.' : '전 세계에 한국의 식문화를 소개합니다.'}
           </p>
         </div>
 
