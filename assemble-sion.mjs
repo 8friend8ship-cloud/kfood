@@ -3,9 +3,13 @@ import path from 'node:path'
 const read=p=>fs.readFileSync('sion/'+p,'utf8')
 const b64=p=>fs.readFileSync('sion/'+p).toString('base64')
 const index=read('index.html')
-if(!index.includes('SION.shared-look.1')||!read('ui.js').includes('original.html'))throw Error('Incomplete kitchen build')
+if(!index.includes('SION.shared-look.1')||!read('ui.js').includes('id="look4"')||read('ui.js').includes('original.html'))throw Error('Incomplete kitchen build')
 const orig='dist/original.html'
-fs.renameSync('dist/index.html',orig)
+// Retire the previous public UI while keeping its sources and local data intact.
+fs.writeFileSync(orig,`<!doctype html><html lang="ko"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>시온집밥</title>
+<script>const u=new URL(location.href);u.pathname='/';location.replace(u.href)</script>
+</head><body><a href="/">시온집밥 열기</a></body></html>`)
 fs.cpSync('sion','dist',{recursive:true})
 const photos={}
 for(const p of fs.readdirSync('sion',{recursive:true}).sort()){

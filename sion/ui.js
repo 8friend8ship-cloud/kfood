@@ -559,7 +559,7 @@ render=function(y=0){
  }
  if(view==='home'){
  const bar=app.querySelector('.ownbar')
- if(bar&&!window.OFFLINE)bar.insertAdjacentHTML('afterend','<div id="look4"></div><a class="ownbar" href="original.html">기존 요리앱 열기 <b>›</b></a>')
+ if(bar&&!window.OFFLINE)bar.insertAdjacentHTML('afterend','<div id="look4"></div>')
  if(!window.OFFLINE)mount4()
  }
  if(view==='shop')deals4()
